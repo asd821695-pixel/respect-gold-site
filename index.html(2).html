@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RESPECT GOLD | القيادة العسكرية</title>
+<style>
+:root{--gold:#d7b45a;--gold2:#f0d88e;--bg:#090b0d;--panel:#151a1c;--line:#3a3427;--muted:#aaa69b}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% 0,#282214 0,transparent 34%),var(--bg);color:#f4f0e5;font-family:Tahoma,Arial,sans-serif;min-height:100vh}
+header{padding:20px 6%;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;background:#090b0ddd;position:sticky;top:0;z-index:4;backdrop-filter:blur(10px)}
+.brand{display:flex;align-items:center;gap:13px}.emblem{width:47px;height:47px;border:2px solid var(--gold);border-radius:13px;display:grid;place-items:center;color:var(--gold);font-size:23px;font-weight:bold}.brand h1{margin:0;color:var(--gold2);font-size:21px;letter-spacing:1px}.brand small{color:var(--muted)}
+button{font:inherit;cursor:pointer;border:1px solid var(--gold);background:linear-gradient(135deg,#d8b75f,#94752d);color:#17140c;border-radius:9px;padding:10px 15px;font-weight:bold}
+button.secondary{background:#171a1b;color:#eee5cc;border-color:#5c5238}button.danger{background:#391d1b;color:#ffcfbf;border-color:#81463c}
+.hero{padding:58px 7% 48px;text-align:center;border-bottom:1px solid var(--line);background:linear-gradient(180deg,#17160f99,#090b0d)}.eyebrow{color:var(--gold);letter-spacing:2px;font-size:12px}.hero h2{font-size:clamp(30px,5vw,55px);margin:14px 0;color:var(--gold2)}.hero p{color:#c5c0b3;max-width:680px;margin:0 auto 22px;line-height:2}
+.wrap{max-width:1150px;margin:auto;padding:34px 6%}.section-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:19px}.section-head h3{margin:0;color:var(--gold2);font-size:22px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(225px,1fr));gap:15px}
+.tile{background:linear-gradient(145deg,#1a2022,#101315);border:1px solid var(--line);border-radius:15px;padding:23px 19px;min-height:160px;text-align:right;color:#f4f0e5;width:100%;transition:transform .18s,border-color .18s,box-shadow .18s}
+.tile:hover{transform:translateY(-3px);border-color:var(--gold);box-shadow:0 10px 30px #0006}.tile .symbol{font-size:28px;color:var(--gold);margin-bottom:13px}.tile h4{margin:0 0 8px;color:#f2dfad;font-size:18px}.tile p{color:var(--muted);line-height:1.8;margin:0;font-weight:normal}
+.tile-actions{display:flex;gap:8px;margin-top:13px}.tile-actions button{padding:6px 10px;font-size:12px}
+.detail{background:linear-gradient(145deg,#171c1e,#101315);border:1px solid var(--line);border-radius:16px;padding:25px;min-height:230px}.detail-icon{font-size:35px;color:var(--gold)}.detail h3{color:var(--gold2);font-size:26px;margin:12px 0}.detail p{color:#c5c0b3;line-height:2;white-space:pre-wrap}.backrow{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px}
+.adminbar{background:#292314;border-bottom:1px solid var(--gold);padding:10px 6%;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;color:var(--gold2);font-size:13px}
+footer{text-align:center;border-top:1px solid var(--line);padding:24px;color:var(--muted);font-size:13px}
+.hidden{display:none!important}.overlay{position:fixed;inset:0;background:#000b;display:grid;place-items:center;padding:18px;z-index:10}.modal{width:min(450px,100%);background:#14191b;border:1px solid var(--gold);border-radius:16px;padding:25px;box-shadow:0 20px 70px #000}.modal h3{margin-top:0;color:var(--gold2)}
+input,textarea{width:100%;background:#090d0f;color:#fff;border:1px solid #554a30;border-radius:8px;padding:12px;margin:7px 0 13px;font:inherit}label{color:#d9cfb4;font-size:13px}.modal-actions{display:flex;gap:9px;flex-wrap:wrap}.notice{font-size:12px;color:#c4bda9;line-height:1.8;margin-top:13px}
+@media(max-width:600px){header{position:static}.hero{padding-top:42px}.wrap{padding-top:25px}.tile{min-height:140px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><div class="emblem">ر</div><div><h1 id="siteName">RESPECT GOLD</h1><small>القيادة العسكرية • فايف إم</small></div></div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap">
+    <button class="secondary" id="soundBtn" title="تشغيل أو كتم صوت الضغط">الصوت: يعمل</button>
+    <button id="loginBtn">دخول وضع التعديل</button>
+  </div>
+</header>
+<div id="adminbar" class="adminbar hidden"><span>وضع المدير العام مفعّل — يمكنك إدارة الأقسام ومحتوياتها</span><button class="secondary" id="logoutBtn">إنهاء التعديل</button></div>
+
+<section class="hero" id="homeHero">
+  <div class="eyebrow">الانضباط • الولاء • الاحترام</div>
+  <h2 id="heroTitle">قيادة RESPECT GOLD</h2>
+  <p id="heroDesc">مرحباً بك في المقر العسكري لسيرفر RESPECT GOLD. اختر القسم الذي تريد الدخول إليه من القائمة الرئيسية.</p>
+</section>
+
+<main class="wrap">
+  <section id="homeView">
+    <div class="section-head"><h3>الأقسام الرئيسية</h3><button id="addBtn" class="hidden">＋ إضافة قسم</button></div>
+    <div id="sections" class="grid"></div>
+  </section>
+  <section id="detailView" class="hidden">
+    <div class="backrow"><button class="secondary" id="backBtn">→ العودة للأقسام</button><button id="addSubBtn" class="hidden">＋ إضافة جزء داخل القسم</button></div>
+    <div class="detail">
+      <div class="detail-icon" id="detailIcon">◆</div><h3 id="detailTitle"></h3><p id="detailDesc"></p>
+      <div id="subsections" class="grid"></div>
+      <div id="detailAdminActions" class="tile-actions hidden"></div>
+    </div>
+  </section>
+</main>
+<footer>© <span id="year"></span> RESPECT GOLD — جميع الحقوق محفوظة</footer>
+
+<div id="loginModal" class="overlay hidden"><div class="modal">
+  <h3>دخول المدير العام</h3><label for="pin">رمز التعديل</label><input id="pin" type="password" inputmode="numeric" maxlength="12" placeholder="أدخل الرمز">
+  <div class="modal-actions"><button id="confirmLogin">دخول</button><button class="secondary" data-close="loginModal">إلغاء</button></div>
+  <p id="loginError" class="notice"></p>
+</div></div>
+<div id="editModal" class="overlay hidden"><div class="modal">
+  <h3 id="editHeading">إضافة قسم جديد</h3>
+  <label for="itemTitle">اسم القسم أو الجزء</label><input id="itemTitle" maxlength="60" placeholder="مثال: القيادة العامة">
+  <label for="itemDesc">الوصف</label><textarea id="itemDesc" rows="3" maxlength="600" placeholder="اكتب وصفاً أو محتوى هذا القسم"></textarea>
+  <label for="itemIcon">الرمز التعبيري (اختياري)</label><input id="itemIcon" maxlength="4" placeholder="⭐">
+  <div class="modal-actions"><button id="saveItem">حفظ</button><button class="secondary" data-close="editModal">إلغاء</button></div>
+</div></div>
+
+<script>
+const PIN="1739"; // نموذج تجريبي محلي فقط؛ يلزم تحقق آمن على الخادم عند النشر.
+const defaults=[
+ {title:"القيادة العامة",desc:"متابعة شؤون القيادة وإصدار التوجيهات والتنظيمات.",icon:"★",children:[]},
+ {title:"شؤون الأفراد",desc:"تنظيم ملفات الأعضاء والانتساب والترقيات.",icon:"♟",children:[]},
+ {title:"التدريب والتأهيل",desc:"برامج التدريب والتأهيل والتعليمات الداخلية.",icon:"✦",children:[]},
+ {title:"القوانين والتعاميم",desc:"اللوائح والتنبيهات والإعلانات الرسمية.",icon:"▤",children:[]},
+ {title:"غرف العمليات",desc:"مساحة تنسيق العمل والتواصل بين الأقسام.",icon:"◈",children:[]},
+ {title:"الرتب العسكرية",desc:"عرض الرتب والمسؤوليات والتسلسل الإداري.",icon:"✪",children:[]}
+];
+let data;try{data=JSON.parse(localStorage.getItem("rg_sections_v2")||"null")}catch(e){data=null}
+let items=Array.isArray(data)?data:defaults,admin=false,soundOn=true,currentIndex=-1,editParent=-1,editIndex=-1,audioCtx=null;
+const $=id=>document.getElementById(id);
+function save(){localStorage.setItem("rg_sections_v2",JSON.stringify(items))}
+function clickSound(){
+ if(!soundOn)return;
+ try{
+  const Ctx=window.AudioContext||window.webkitAudioContext;if(!Ctx)return;
+  if(!audioCtx)audioCtx=new Ctx();
+  if(audioCtx.state==="suspended")audioCtx.resume();
+  const osc=audioCtx.createOscillator(),gain=audioCtx.createGain();
+  osc.type="sine";osc.frequency.setValueAtTime(720,audioCtx.currentTime);osc.frequency.exponentialRampToValueAtTime(460,audioCtx.currentTime+.075);
+  gain.gain.setValueAtTime(.0001,audioCtx.currentTime);gain.gain.exponentialRampToValueAtTime(.07,audioCtx.currentTime+.008);gain.gain.exponentialRampToValueAtTime(.0001,audioCtx.currentTime+.11);
+  osc.connect(gain);gain.connect(audioCtx.destination);osc.start();osc.stop(audioCtx.currentTime+.12);
+ }catch(e){}
+}
+function renderHome(){
+ $("sections").innerHTML="";
+ items.forEach((item,i)=>{
+  const tile=document.createElement("div");tile.className="tile";tile.tabIndex=0;tile.setAttribute("role","button");tile.setAttribute("aria-label","فتح "+item.title);
+  const icon=document.createElement("div");icon.className="symbol";icon.textContent=item.icon||"◆";
+  const title=document.createElement("h4");title.textContent=item.title;
+  const desc=document.createElement("p");desc.textContent=item.desc||"اضغط لفتح هذا القسم.";
+  tile.append(icon,title,desc);
+  tile.onclick=()=>{clickSound();openSection(i)};
+  tile.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();tile.click()}};
+  if(admin){const actions=document.createElement("div");actions.className="tile-actions";
+   const edit=document.createElement("button");edit.className="secondary";edit.textContent="تعديل";edit.onclick=e=>{e.stopPropagation();clickSound();openEdit(-1,i)};
+   const del=document.createElement("button");del.className="danger";del.textContent="حذف";del.onclick=e=>{e.stopPropagation();clickSound();removeItem(i,-1)};
+   actions.append(edit,del);tile.append(actions);}
+  $("sections").append(tile);
+ });
+ $("addBtn").classList.toggle("hidden",!admin);
+}
+function openSection(i){
+ currentIndex=i;$("homeView").classList.add("hidden");$("homeHero").classList.add("hidden");$("detailView").classList.remove("hidden");
+ const item=items[i];$("detailIcon").textContent=item.icon||"◆";$("detailTitle").textContent=item.title;$("detailDesc").textContent=item.desc||"";
+ $("subsections").innerHTML="";
+ (item.children||[]).forEach((sub,j)=>{
+  const card=document.createElement("article");card.className="card";
+  const ic=document.createElement("div");ic.className="symbol";ic.textContent=sub.icon||"◆";
+  const h=document.createElement("h4");h.textContent=sub.title;
+  const p=document.createElement("p");p.textContent=sub.desc||"";
+  card.append(ic,h,p);
+  if(admin){const actions=document.createElement("div");actions.className="tile-actions";
+   const ed=document.createElement("button");ed.className="secondary";ed.textContent="تعديل";ed.onclick=()=>{clickSound();openEdit(j,i)};
+   const rm=document.createElement("button");rm.className="danger";rm.textContent="حذف";rm.onclick=()=>{clickSound();removeItem(j,i)};
+   actions.append(ed,rm);card.append(actions);}
+  $("subsections").append(card);
+ });
+ $("addSubBtn").classList.toggle("hidden",!admin);
+ $("detailAdminActions").classList.toggle("hidden",!admin);
+ $("detailAdminActions").innerHTML="";
+ if(admin){const b=document.createElement("button");b.className="secondary";b.textContent="تعديل بيانات القسم";b.onclick=()=>{clickSound();openEdit(-1,i)};$("detailAdminActions").append(b);}
+}
+function goHome(){$("detailView").classList.add("hidden");$("homeView").classList.remove("hidden");$("homeHero").classList.remove("hidden");currentIndex=-1;renderHome()}
+function setAdmin(v){admin=v;$("adminbar").classList.toggle("hidden",!v);$("loginBtn").classList.toggle("hidden",v);renderHome();if(currentIndex>=0)openSection(currentIndex)}
+function openEdit(index=-1,parent=-1){
+ editIndex=index;editParent=parent;
+ const item=index<0?{title:"",desc:"",icon:""}:(parent<0?items[index]:items[parent].children[index]);
+ $("editHeading").textContent=index<0?(parent<0?"إضافة قسم جديد":"إضافة جزء داخل القسم"):"تعديل المحتوى";
+ $("itemTitle").value=item.title;$("itemDesc").value=item.desc||"";$("itemIcon").value=item.icon||"";$("editModal").classList.remove("hidden");
+}
+function removeItem(index,parent){
+ if(!confirm("هل تريد حذف هذا العنصر؟"))return;
+ if(parent<0)items.splice(index,1);else items[parent].children.splice(index,1);
+ save();renderHome();if(currentIndex>=0){if(currentIndex>=items.length)goHome();else openSection(currentIndex)}
+}
+$("loginBtn").onclick=()=>{$("loginModal").classList.remove("hidden");$("pin").focus()};
+$("confirmLogin").onclick=()=>{if($("pin").value===PIN){$("loginModal").classList.add("hidden");$("pin").value="";$("loginError").textContent="";setAdmin(true)}else $("loginError").textContent="الرمز غير صحيح. حاول مرة أخرى."};
+$("pin").addEventListener("keydown",e=>{if(e.key==="Enter")$("confirmLogin").click()});
+$("logoutBtn").onclick=()=>setAdmin(false);
+$("addBtn").onclick=()=>{clickSound();openEdit(-1,-1)};
+$("addSubBtn").onclick=()=>{clickSound();openEdit(-1,currentIndex)};
+$("backBtn").onclick=()=>{clickSound();goHome()};
+$("saveItem").onclick=()=>{
+ const title=$("itemTitle").value.trim();if(!title){$("itemTitle").focus();return}
+ const item={title,desc:$("itemDesc").value.trim(),icon:$("itemIcon").value.trim()||"◆",children:[]};
+ if(editIndex<0){if(editParent<0)items.push(item);else items[editParent].children.push(item)}
+ else if(editParent<0){item.children=items[editIndex].children||[];items[editIndex]=item}
+ else items[editParent].children[editIndex]=item;
+ save();$("editModal").classList.add("hidden");renderHome();if(currentIndex>=0)openSection(currentIndex);
+};
+$("soundBtn").onclick=()=>{soundOn=!soundOn;$("soundBtn").textContent="الصوت: "+(soundOn?"يعمل":"مكتوم");if(soundOn)clickSound()};
+document.querySelectorAll("[data-close]").forEach(b=>b.onclick=()=>$(b.dataset.close).classList.add("hidden"));
+$("year").textContent=new Date().getFullYear();renderHome();
+</script>
+</body>
+</html>
